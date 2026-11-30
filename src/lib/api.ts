@@ -18,6 +18,12 @@ export interface JwtExchangeResponse {
   user: ApiUser;
 }
 
+export interface ProtectedTestResponse {
+  ok: boolean;
+  message: string;
+  user: ApiUser;
+}
+
 export class ApiError extends Error {
   status: number;
 
@@ -71,6 +77,15 @@ export async function exchangeSessionForJwt(
 
 export async function fetchCurrentUser(token: string): Promise<{ user: ApiUser }> {
   return apiFetch<{ user: ApiUser }>("/api/auth/me", {
+    method: "GET",
+    token,
+  });
+}
+
+export async function testProtectedRoute(
+  token?: string | null
+): Promise<ProtectedTestResponse> {
+  return apiFetch<ProtectedTestResponse>("/api/auth/protected", {
     method: "GET",
     token,
   });
